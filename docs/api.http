@@ -1,0 +1,155 @@
+@baseUrl = http://127.0.0.1:4700
+@buyerEmail = buyer@marketplace.test
+@sellerEmail = nora@marketplace.test
+@password = password123
+
+### Health
+GET {{baseUrl}}/health
+
+### Register buyer
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Demo Buyer",
+  "email": "demo-buyer@example.com",
+  "password": "password123",
+  "role": "buyer"
+}
+
+### Login buyer
+# Copy token from the response into @buyerToken below.
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{buyerEmail}}",
+  "password": "{{password}}"
+}
+
+@buyerToken = paste-buyer-token-here
+
+### Login seller
+# Copy token from the response into @sellerToken below.
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{sellerEmail}}",
+  "password": "{{password}}"
+}
+
+@sellerToken = paste-seller-token-here
+
+### Categories
+GET {{baseUrl}}/categories
+
+### Listings
+GET {{baseUrl}}/listings
+
+### Search listings
+GET {{baseUrl}}/listings?q=website&listingType=service
+
+### Listing details
+GET {{baseUrl}}/listings/listing-id-here
+
+### Create listing
+POST {{baseUrl}}/listings
+Authorization: Bearer {{sellerToken}}
+Content-Type: application/json
+
+{
+  "categoryId": "freelance",
+  "title": "Marketplace Launch Audit",
+  "description": "A practical audit for local marketplace landing pages, seller onboarding, and checkout readiness.",
+  "listingType": "service",
+  "price": 249,
+  "currency": "USD",
+  "location": "Remote",
+  "tags": ["marketplace", "audit", "startup"],
+  "imageUrls": ["https://example.com/marketplace-audit.jpg"]
+}
+
+### Update listing
+PUT {{baseUrl}}/listings/listing-id-here
+Authorization: Bearer {{sellerToken}}
+Content-Type: application/json
+
+{
+  "price": 299
+}
+
+### Delete listing
+DELETE {{baseUrl}}/listings/listing-id-here
+Authorization: Bearer {{sellerToken}}
+
+### Favorite listing
+POST {{baseUrl}}/favorites
+Authorization: Bearer {{buyerToken}}
+Content-Type: application/json
+
+{
+  "listingId": "listing-id-here"
+}
+
+### My favorites
+GET {{baseUrl}}/favorites
+Authorization: Bearer {{buyerToken}}
+
+### Create conversation
+POST {{baseUrl}}/conversations
+Authorization: Bearer {{buyerToken}}
+Content-Type: application/json
+
+{
+  "sellerId": "seller-user-id-here",
+  "listingId": "listing-id-here"
+}
+
+### My conversations
+GET {{baseUrl}}/conversations
+Authorization: Bearer {{buyerToken}}
+
+### Send message
+POST {{baseUrl}}/messages
+Authorization: Bearer {{buyerToken}}
+Content-Type: application/json
+
+{
+  "conversationId": "conversation-id-here",
+  "body": "Is this still available?"
+}
+
+### Booking request
+POST {{baseUrl}}/booking-requests
+Authorization: Bearer {{buyerToken}}
+Content-Type: application/json
+
+{
+  "listingId": "listing-id-here",
+  "requestedDate": "2026-06-20",
+  "message": "Can we schedule this for Saturday afternoon?"
+}
+
+### Payment intent
+POST {{baseUrl}}/payments/create-intent
+Authorization: Bearer {{buyerToken}}
+Content-Type: application/json
+
+{
+  "listingId": "listing-id-here",
+  "amount": 120,
+  "currency": "USD"
+}
+
+### Review
+POST {{baseUrl}}/reviews
+Authorization: Bearer {{buyerToken}}
+Content-Type: application/json
+
+{
+  "sellerId": "seller-user-id-here",
+  "listingId": "listing-id-here",
+  "rating": 5,
+  "comment": "Responsive seller and smooth marketplace experience."
+}
